@@ -42,10 +42,24 @@ about 6%. A desktop with a separate GPU (its own VRAM) or Google Colab avoids th
    | `data/File Sample 200 - Yudhis - Labelled.csv` | `data/labels/` |
    | `data/silver_labels_800.csv` | `data/labels/` |
    | `notes/` (whole folder) | `.notes/` |
-   | `notebook_executed/*.ipynb` | `notebooks/` (optional, to see outputs) |
+   | `notebook_executed/*.ipynb` | `.notes/artifacts/notebook_executed/` (optional, to see outputs; keep it out of `notebooks/`, which is tracked) |
    | `extracted_text_ocr_2025.zip` | unzip into `output/extracted_text/` (optional) |
 
    `data/`, `output/` and `.notes/` are not tracked by git, so nothing private gets committed by accident.
+
+### Update bundles (v2 and later)
+
+Later bundles (for example `sustainability-ml-transfer-v2`) are built to **overwrite** the first one. Inside:
+`repo/` mirrors the repo root, `claude/` holds the session and memory, and `apply_update.py` copies both into
+place. It only writes git-ignored paths, keeps files that exist only on the PC, backs up every file it
+replaces, and merges the memory index instead of replacing it.
+
+```bash
+python <bundle>/apply_update.py --repo .            # dry run: lists NEW / REPLACE / SAME
+python <bundle>/apply_update.py --repo . --apply    # copy, with backup in <bundle>/_backup_<time>/
+```
+
+Or open Claude Code in the repo and paste the prompt from the bundle's `APPLY_WITH_CLAUDE.md`.
 
 ## 3. Install Python and packages
 
