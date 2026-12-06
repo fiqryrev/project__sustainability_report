@@ -1,0 +1,22 @@
+# ML environment for the disclosure classifier (notebook + scripts in transfer-knowledge/scripts).
+# Install torch FIRST with the command for your hardware (see transfer-knowledge/README.md, step 3),
+# then: pip install -r transfer-knowledge/requirements-ml.txt
+#
+# Versions that ran end to end on 2026-12-06 (Python 3.12.13):
+#   torch 2.15.0, transformers 5.26.0, sentence-transformers 6.3.0, setfit 1.2.0, datasets 5.2.0,
+#   accelerate 1.16.0, scikit-learn 1.9.1, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2
+transformers>=4.44
+sentence-transformers>=3.0
+setfit>=1.1
+datasets>=2.20
+accelerate>=0.30
+scikit-learn>=1.5
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+joblib>=1.3
+jupyter>=1.0
+ipykernel>=6.29
+nbformat>=5.9
+nbclient>=0.10

@@ -199,3 +199,6 @@ test.py
 .idea/
 *.swp
 *.swo
+
+# Private research notes and labelled data (repo is public; these travel via Google Drive)
+.notes/

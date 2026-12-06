@@ -45,6 +45,11 @@ Automated pipeline that extracts text from PDF annual reports and counts occurre
 │   ├── 004-march-2026-full-reports/   # + 2,048 full reports (2022–2024 cumulative)
 │   └── 005-october-2026-full-reports/ # + 888 full reports for 2025 (2022–2025 cumulative)
 │
+├── notebooks/                  # Research notebooks (Colab ready)
+│   └── 001-disclosure-classifier-colab.ipynb  # Symbolic vs Substantial sentence classifier comparison
+│
+├── transfer-knowledge/         # Move the classifier work to another machine (setup guide, handoff, ML requirements, scripts)
+│
 ├── pipeline_notebook.ipynb     # Jupyter notebook (incremental pipeline + analysis)
 ├── dt_kam_wordcount.csv        # Dictionary: 101 terms across 4 dimensions
 ├── requirements.txt            # Python dependencies
@@ -96,6 +101,12 @@ Or use the Jupyter notebook:
 jupyter notebook pipeline_notebook.ipynb
 ```
 
+### Disclosure classifier notebook
+
+To run it on another machine, follow [transfer-knowledge/README.md](transfer-knowledge/README.md) (labelled data is not in git and travels separately).
+
+Upload `notebooks/001-disclosure-classifier-colab.ipynb` to Google Colab, pick a T4 GPU runtime, run all cells and upload the human-labelled CSV and (optionally) `silver_labels_800.csv` when asked. Silver sentences are only added to training folds; all scores are on human labels. Switches at the top turn SetFit, fine-tuning and the silver section on or off.
+
 ## Dictionary
 
 The dictionary (`dt_kam_wordcount.csv`) contains 101 terms across 4 dimensions:
@@ -135,6 +146,7 @@ Results are published to versioned folders in `results/`. Each run creates the n
 - **Per-page diagnostics**: Tracks extraction method, text length, tokens, and cost per page
 - **Extracted text export**: Saves `.txt` files for manual inspection
 - **Actual cost tracking**: Records the per-call cost reported by OpenRouter
+- **Disclosure classifier notebook**: Compares Naive Bayes, TF-IDF + features, sentence embeddings, SetFit and fine-tuned transformers (no LLM classifier) for labelling report sentences as Symbolic, Substantial or Other, with and without extra silver-labelled training sentences (`notebooks/001-disclosure-classifier-colab.ipynb`, runs on Google Colab; the labelled CSVs are not in git)
 
 ## OCR Modes
 
